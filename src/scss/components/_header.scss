@@ -1,0 +1,72 @@
+.pageHeader {
+    height: 168px;
+    padding: 32px 24px;
+    text-align: center;
+    border-bottom-left-radius: 16px;
+    border-bottom-right-radius: 16px;
+    position: relative;
+    box-shadow: 0px 4px 4px 0 rgba(0 0 0 / 25%);
+}
+
+.teamSearchInput {
+    width: 100%;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    padding: 8px 16px 8px 16px;
+
+    &__SearchIcon {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    &__ClearIcon {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    &:placeholder-shown~.teamSearchInput__SearchIcon {
+        display: block;
+    }
+
+    &:placeholder-shown~.teamSearchInput__ClearIcon {
+        display: none;
+    }
+
+    &:not(placeholder-shown)~.teamSearchInput__SearchIcon {
+        display: none;
+    }
+
+    &:not(placeholder-shown)~.teamSearchInput__ClearIcon {
+        display: block;
+    }
+}
+
+.inputContainer {
+    position: relative;
+    z-index: 1;
+}
+
+.headerBackground {
+    position: absolute;
+
+    &--Left {
+        left: 0%;
+        top: 0%;
+    }
+
+    &--Right {
+        right: 0%;
+        top: 0%;
+    }
+
+    &--Center {
+        top: 0%;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}

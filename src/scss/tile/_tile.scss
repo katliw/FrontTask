@@ -1,0 +1,298 @@
+.tile {
+    &__up {
+        align-items: center;
+        min-height: 80px;
+        display: flex;
+        flex-direction: row;
+        padding: 0px;
+    }
+
+    &__down {
+        justify-content: space-between;
+        min-height: 68px; //same height on all viewports
+        padding: 8px 16px;
+        border-top: solid 1px $gray-300;
+    }
+}
+
+.singleTileContainer {
+    margin: 10px 0;
+    border-radius: 16px;
+    flex-direction: column;
+    min-height: 148px;
+    overflow: auto;
+    background-color: $white;
+    box-shadow: 0px 4px 4px 0px rgba(0 0 0 / 4%), 0px 2px 20px -8px rgba(0 0 0 / 10%)
+}
+
+.teamRankContainer {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 32px 4px 16px 0px;
+    gap: 10px;
+    width: 36px;
+    height: 80px;
+}
+
+.singleTileContainer:nth-child(-n + 3) .teamRank {
+    background-color: $blue-500;
+    color: $white;
+}
+
+.singleTileContainer:nth-child(n + 4) .teamRank {
+    background-color: $gray-light;
+    color: $black;
+}
+
+
+.teamRank {
+    width: 32px;
+    height: 24px;
+    border-radius: 0px 9999px 9999px 0px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 0px;
+}
+
+.teamImageAndScoreContainer {
+    justify-content: space-between;
+    align-content: flex-end;
+    padding: 0px;
+    gap: 16px;
+    width: 100%;
+    min-width: 200px;
+    flex-direction: column;
+}
+
+.teamScoreBarAndWinNumberContainer {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    align-content: flex-end;
+    padding: 0px;
+    gap: 8px 16px;
+}
+
+.cell {
+    &Results {
+        @include cell;
+        flex-direction: column;
+        width: 22%;
+    }
+
+    &Form {
+        @include cell;
+        justify-content: center;
+        align-items: center;
+        width: 30%;
+    }
+}
+
+.cellResults p {
+    @include blue-600;
+}
+
+
+.font-small-regular {
+    font-size: $font-size-small;
+    font-weight: $font-weight-normal;
+    line-height: 1.6;
+}
+
+.formCircle {
+    height: 20px;
+    width: 20px;
+    margin: 2px;
+    color: #334155;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: $font-size-x-small;
+
+    &--D {
+        @include backgroundGrey;
+    }
+
+    &--W {
+        @include backgroundGreen;
+    }
+
+    &--L {
+        @include backgroundRed;
+    }
+}
+
+.scoreBarContainer {
+    align-items: center;
+    min-width: 218px;
+    max-width: 280px;
+}
+
+.scoreBar {
+    border-radius: 2px;
+    height: 4px;
+    max-width: 230px;
+    overflow: auto;
+    width: 100%;
+}
+
+
+.background {
+
+    &Grey {
+        @include backgroundGrey;
+    }
+
+    &Green {
+        @include backgroundGreen;
+    }
+
+    &Red {
+        @include backgroundRed;
+    }
+}
+
+
+.d-flex {
+    display: flex;
+}
+
+.teamWinNumber {
+    width: 20px;
+
+    &Container {
+        margin-right: 4px;
+    }
+}
+
+.teamDrawNumber {
+    width: 20px;
+
+    &Container {
+        margin: 0 4px;
+    }
+}
+
+.teamLossNumber {
+    width: 20px;
+
+    &Container {
+        margin-left: 4px;
+    }
+}
+
+.teamPointsContainer {
+    border-radius: 4px;
+    color: $primary-white;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0px;
+    align-items: flex-end;
+}
+
+.teamPoints {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 8px 16px;
+    gap: 4px;
+    width: 144px;
+    min-width: 96px;
+    height: 40px;
+    background-color: $blue-500;
+    border-radius: 8px;
+}
+
+.j-content-center {
+    justify-content: center;
+}
+
+.a-items-center {
+    align-items: center;
+}
+
+.heading-large {
+    font-weight: bold;
+    font-size: 18px;
+    line-height: 24px;
+}
+
+.teamImage {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+}
+
+.teamImageContainer {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 0px;
+    gap: 16px;
+    height: 48px;
+}
+
+.teamDataContainer {
+    padding: 16px 16px;
+    width: 100%;
+    gap: 16px;
+    flex-direction: column;
+}
+
+@media (max-width: 800px) {
+    .cellForm {
+        min-width: 340px;
+    }
+
+    .cellResults {
+        border-radius: 5px;
+        background-color: $blue-100;
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+        min-width: 248px;
+    }
+
+    .tile__down {
+        gap: 16px;
+        overflow-x: scroll;
+        overflow-y: hidden;
+    }
+
+    .teamScoreBarAndWinNumberContainer {
+        flex-direction: column;
+    }
+}
+
+@media (min-width: 600px) {
+    .teamDataContainer {
+        flex-direction: row;
+    }
+
+    .teamScoreBarAndWinNumberContainer {
+        padding-top: 4px;
+    }
+
+    .teamImageAndScoreContainer {
+        flex-direction: row;
+    }
+
+}
+
+@media (min-width: 800px) {
+    .teamScoreBarAndWinNumberContainer {
+        min-width: 380px;
+        height: 32px;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .teamImageAndScoreContainer {
+        height: 48px;
+        flex-direction: row;
+        align-items: center;
+    }
+}

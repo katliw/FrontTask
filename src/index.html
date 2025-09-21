@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Premier League</title>
+	<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+	<link rel="stylesheet" href="style.css">
+</head>
+<body class="task-page">
+	<div class="container col-xs-12 col-lg-10">
+		<div class="row">
+			<header class="">
+			</header>
+		</div>
+		<div class="allTilesContainer"></div>
+	</div>
+	<template id="tile-tpl">
+		<article class="singleTileContainer d-flex">
+			<div class="tile__up d-flex">
+				<div class="d-flex teamRankContainer">
+					<div class="teamRank"></div>
+				</div>
+				<div class="d-flex teamDataContainer">
+					<div class="d-flex teamImageAndScoreContainer">
+						<div class="teamImageContainer">
+							<img class="teamImage" src="assets/icons/defaultStrBadge.svg"/>
+							<p class="teamName"></p>
+						</div>
+						<div class="teamScoreBarAndWinNumberContainer d-flex">
+							<div class="scoreBar d-flex">
+								<div class="teamWinBar backgroundGreen"></div>
+								<div class="teamDrawBar backgroundGrey"></div>
+								<div class="teamLossBar backgroundRed"></div>
+							</div>
+							<div class="d-flex">
+								<div class="teamWinNumberContainer d-flex">
+									<div>W:</div>
+									<div class="teamWinNumber"></div>
+								</div>
+								<div class="teamDrawNumberContainer d-flex">
+									<div>D:</div>
+									<div class="teamDrawNumber"></div>
+								</div>
+								<div class="teamLossNumberContainer d-flex">
+									<div>L:</div>
+									<div class="teamLossNumber"></div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="teamPointsContainer d-flex">
+						<div class="teamPoints d-flex">
+							<div class="teamPointsNumber heading-large"></div>
+							<div class="heading-large">PTS</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="px-3 tile__down d-flex">
+				<div class="cellForm">
+					<span class="font-small-regular">Form:</span>
+					<div class="d-flex">
+						<span class="formCircle">D</span>
+						<span class="formCircle">D</span>
+						<span class="formCircle">D</span>
+						<span class="formCircle">D</span>
+						<span class="formCircle">D</span>
+					</div>
+				</div>
+				<div class="cellResults">
+					<div class="font-small-regular">Goals for:</div>
+					<p class="goalsFor heading-large blue-600"></p>
+				</div>
+				<div class="cellResults">
+					<div class="font-small-regular">Goals against:</div>
+					<p class="goalsAgainst heading-large blue-600 "></p>
+				</div>
+				<div class="cellResults">
+					<div class="font-small-regular">Goals difference:</div>
+					<p class="goalDifference heading-large blue-600"></p>
+				</div>
+			</div>
+		</article>
+	</template>
+
+	<template id="page-header-tpl">
+		<header class="pageHeader">
+			<div>Premier League</div>
+			<div class="inputContainer">
+				<input class="teamSearchInput" placeholder="Search for a team">
+				<img src="assets/icons/searchIcon.svg" class="teamSearchInput__SearchIcon">
+				<img src="assets/icons/clearIcon.svg" class="teamSearchInput__ClearIcon">
+			</div>
+			<svg class="headerBackground headerBackground--Left" width="141" height="87" viewBox="0 0 141 87" fill="none" xmlns="http://www.w3.org/2000/svg">
+				<path d="M45.2972 62.9406C22.4092 76.155 -6.85819 68.3134 -20.0728 45.4254C-33.2872 22.5373 -25.445 -6.73052 -2.55681 -19.945C20.3313 -33.1592 49.5984 -25.3166 62.8128 -2.42857C76.027 20.4594 68.185 49.726 45.2972 62.9406ZM36.2811 47.3242C50.5443 39.089 55.4312 20.851 47.1964 6.58755C38.9614 -7.67596 20.7229 -12.5634 6.45931 -4.32864C-7.80433 3.90647 -12.6915 22.1457 -4.4564 36.4093C3.77882 50.6727 22.0176 55.5592 36.2811 47.3242Z" fill="#4A6CF7"/>
+				</svg>
+				
+			<svg class="headerBackground headerBackground--Center" width="376" height="156" viewBox="0 0 376 156" fill="none" xmlns="http://www.w3.org/2000/svg">
+				<g opacity="0.1">
+				<path d="M272.5 -51C329.661 -51 376 -4.66147 376 52.5C376 109.661 329.661 156 272.5 156C215.339 156 169 109.661 169 52.5C169 -4.66147 215.339 -51 272.5 -51ZM272.5 -12C236.878 -12 208 16.8776 208 52.5C208 88.1224 236.878 117 272.5 117C308.122 117 337 88.1224 337 52.5C337 16.8776 308.122 -12 272.5 -12Z" fill="#4A6CF7"/>
+				<path d="M96 50C125.271 50 149 73.7289 149 103C149 132.271 125.271 156 96 156C66.7289 156 43 132.271 43 103C43 73.7289 66.7289 50 96 50ZM96 76C81.0883 76 69 88.0883 69 103C69 117.912 81.0883 130 96 130C110.912 130 123 117.912 123 103C123 88.0883 110.912 76 96 76Z" fill="#4A6CF7"/>
+				<path d="M19.5 7C30.2696 7 39 15.7304 39 26.5C39 37.2696 30.2696 46 19.5 46C8.73045 46 0 37.2696 0 26.5C0 15.7304 8.73045 7 19.5 7Z" fill="#4A6CF7"/>
+				</g>
+			</svg>
+
+			<svg class="headerBackground headerBackground--Right" height="168" viewBox="0 0 400 168" fill="none" xmlns="http://www.w3.org/2000/svg">
+				<g opacity="0.5">
+				<path d="M193.134 257.017C143.63 285.598 80.3308 268.637 51.7501 219.134C23.1693 169.63 40.1304 106.331 89.6337 77.75C139.137 49.1693 202.437 66.1304 231.017 115.634C259.598 165.137 242.637 228.437 193.134 257.017ZM173.634 223.242C204.484 205.431 215.054 165.984 197.242 135.134C179.431 104.284 139.984 93.7138 109.134 111.525C78.2838 129.336 67.7139 168.784 85.5251 199.634C103.336 230.484 142.784 241.053 173.634 223.242Z" fill="#4A6CF7"/>
+				<path d="M295.487 81.2987C270.138 95.9343 237.723 87.2489 223.088 61.8994C208.452 36.5499 217.138 4.13557 242.487 -10.5C267.837 -25.1355 300.251 -16.4501 314.886 8.89936C329.522 34.2489 320.837 66.6632 295.487 81.2987ZM282.487 58.782C295.401 51.3262 299.826 34.8133 292.37 21.8994C284.914 8.98546 268.401 4.56083 255.487 12.0167C242.573 19.4725 238.149 35.9855 245.604 48.8994C253.06 61.8133 269.573 66.2379 282.487 58.782Z" fill="#4A6CF7"/>
+				<path d="M383.238 80.2878C373.911 85.6726 361.985 82.477 356.6 73.1503C351.216 63.8236 354.411 51.8976 363.738 46.5128C373.065 41.128 384.991 44.3236 390.375 53.6503C395.76 62.977 392.565 74.903 383.238 80.2878Z" fill="#4A6CF7"/>
+				</g>
+			</svg>
+		</header>
+
+	</template>
+	<script src="https://unpkg.com/inline-svg/dist/inlineSVG.min.js"></script>
+	<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+	<script type="module" src="js/app.js"></script>
+</body>
+</html>

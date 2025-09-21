@@ -1,0 +1,12 @@
+.task-page {
+  
+  min-height: 101vh; //to enable scrolling before skeleton is implemented
+
+  @include element('placeholder') {
+    margin-bottom: $spacer * 2;
+
+    @include media-breakpoint-up(md) {
+      margin-bottom: $spacer * 3;
+    }
+  }
+}
